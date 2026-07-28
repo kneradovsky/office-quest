@@ -4,37 +4,56 @@
     box-sizing: border-box;
 }
 
+html, body {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+}
+
 body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     background: var(--tg-theme-bg-color, #1a1a2e);
     color: var(--tg-theme-text-color, #eee);
-    overflow: hidden;
-    height: 100vh;
     user-select: none;
     -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
 }
 
 #app {
-    height: 100vh;
+    height: 100%;
+    width: 100%;
     position: relative;
 }
 
 .screen {
     display: none;
-    height: 100vh;
-    padding: 20px;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
 }
 
 .screen.active {
     display: flex;
+    flex-direction: column;
 }
 
 /* Стартовый экран */
+#start-screen {
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
 .start-content {
     text-align: center;
+    width: 100%;
 }
 
 .game-icon {
@@ -73,6 +92,10 @@ h1 {
     max-width: 300px;
 }
 
+.btn-primary:active {
+    transform: scale(0.97);
+}
+
 .btn-secondary {
     background: transparent;
     color: var(--tg-theme-button-color, #ff6b35);
@@ -86,15 +109,23 @@ h1 {
     max-width: 300px;
 }
 
+.btn-secondary:active {
+    transform: scale(0.97);
+}
+
 /* Игровой экран */
 #game-screen {
-    justify-content: flex-start;
-    padding: 10px 15px;
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-    height: 100vh;
-    display: flex;
     flex-direction: column;
+}
+
+.game-scroll-area {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    padding: 10px 15px;
+    width: 100%;
+    height: 100%;
 }
 
 .game-header {
@@ -104,7 +135,6 @@ h1 {
     padding: 10px 0;
     font-size: 14px;
     color: var(--tg-theme-hint-color, #888);
-    flex-shrink: 0;
 }
 
 #location-name {
@@ -115,7 +145,6 @@ h1 {
 .npc-container {
     text-align: center;
     margin: 10px 0;
-    flex-shrink: 0;
 }
 
 .npc-sprite {
@@ -143,7 +172,6 @@ h1 {
     margin: 8px 0;
     width: 100%;
     border-left: 4px solid var(--tg-theme-button-color, #ff6b35);
-    flex-shrink: 0;
 }
 
 #dialog-text {
@@ -156,8 +184,7 @@ h1 {
     display: flex;
     flex-direction: column;
     gap: 8px;
-    flex-shrink: 0;
-    padding-bottom: 10px;
+    margin-bottom: 10px;
 }
 
 .choice-btn {
@@ -169,7 +196,8 @@ h1 {
     border-radius: 10px;
     cursor: pointer;
     text-align: left;
-    transition: all 0.2s;
+    transition: all 0.15s;
+    width: 100%;
 }
 
 .choice-btn:active {
@@ -180,7 +208,6 @@ h1 {
 /* Комбо-режим */
 .combo-container {
     width: 100%;
-    flex-shrink: 0;
     padding-bottom: 20px;
 }
 
@@ -189,14 +216,10 @@ h1 {
 }
 
 .combo-section h3 {
-    font-size: 14px;
-    color: var(--tg-theme-hint-color, #888);
-    margin-bottom: 8px;
-    position: sticky;
-    top: 0;
-    background: var(--tg-theme-bg-color, #1a1a2e);
-    padding: 5px 0;
-    z-index: 5;
+    font-size: 15px;
+    color: var(--tg-theme-hint-color, #ccc);
+    margin-bottom: 10px;
+    font-weight: bold;
 }
 
 .combo-buttons {
@@ -213,11 +236,10 @@ h1 {
     font-size: 14px;
     border-radius: 8px;
     cursor: pointer;
-    flex: 1 1 auto;
-    min-width: 45%;
+    flex: 1 1 100%;
+    min-width: 100%;
     text-align: left;
     transition: all 0.15s;
-    -webkit-tap-highlight-color: transparent;
 }
 
 .combo-btn.selected {
@@ -240,9 +262,6 @@ h1 {
     width: 100%;
     font-weight: bold;
     margin-top: 15px;
-    position: sticky;
-    bottom: 0;
-    z-index: 5;
 }
 
 .submit-combo-btn:disabled {
@@ -250,36 +269,23 @@ h1 {
     cursor: not-allowed;
 }
 
-/* Скролл внутри комбо, если не влезает */
-@media (max-height: 700px) {
-    .npc-sprite {
-        width: 70px;
-        height: 70px;
-        font-size: 35px;
-    }
-    
-    .dialog-box {
-        padding: 10px;
-        margin: 5px 0;
-    }
-    
-    #dialog-text {
-        font-size: 14px;
-    }
-    
-    .combo-btn {
-        padding: 10px 12px;
-        font-size: 13px;
-    }
-    
-    .combo-section h3 {
-        font-size: 13px;
-    }
+/* Экран результата */
+#result-screen {
+    flex-direction: column;
 }
 
-/* Экран результата */
+.result-scroll {
+    flex: 1;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 20px;
+}
+
 .result-content {
     text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .result-emoji {
@@ -296,6 +302,7 @@ h1 {
     font-size: 16px;
     margin-bottom: 20px;
     line-height: 1.5;
+    white-space: pre-line;
 }
 
 .meme-preview {
@@ -427,12 +434,27 @@ h1 {
     to { transform: translateY(-10px); }
 }
 
-/* Адаптив */
-@media (max-height: 600px) {
-    h1 { font-size: 24px; }
+/* Адаптив для маленьких экранов */
+@media (max-height: 700px) {
     .game-icon { font-size: 50px; }
-    .npc-sprite { width: 80px; height: 80px; font-size: 40px; }
-    .dialog-box { padding: 12px; }
+    h1 { font-size: 24px; }
+    .npc-sprite { width: 70px; height: 70px; font-size: 35px; }
+    .dialog-box { padding: 10px; margin: 5px 0; }
     #dialog-text { font-size: 14px; }
-    .choice-btn { padding: 10px; font-size: 14px; }
+    .choice-btn { padding: 12px; font-size: 14px; }
+    .combo-btn { padding: 10px 12px; font-size: 13px; }
+}
+
+@media (max-height: 600px) {
+    .game-icon { font-size: 40px; margin-bottom: 10px; }
+    h1 { font-size: 20px; }
+    .description { font-size: 14px; margin-bottom: 20px; }
+    .npc-sprite { width: 55px; height: 55px; font-size: 28px; }
+    .dialog-box { padding: 8px; }
+    #dialog-text { font-size: 13px; line-height: 1.3; }
+    .choice-btn { padding: 10px; font-size: 13px; }
+    .combo-btn { padding: 8px 10px; font-size: 12px; }
+    .combo-section h3 { font-size: 13px; }
+    .btn-primary { padding: 12px 30px; font-size: 16px; }
+    .submit-combo-btn { padding: 12px; font-size: 14px; }
 }

@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Офисный Квест</title>
     <link rel="stylesheet" href="style.css">
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -22,31 +22,37 @@
 
         <!-- Игровой экран -->
         <div id="game-screen" class="screen">
-            <div class="game-header">
-                <span id="location-name">Проходная</span>
-                <span id="location-progress">1/3</span>
+            <div class="game-scroll-area" id="game-scroll">
+                <div class="game-header">
+                    <span id="location-name">Проходная</span>
+                    <span id="location-progress">1/3</span>
+                </div>
+                <div id="npc-container" class="npc-container">
+                    <div id="npc-sprite" class="npc-sprite"></div>
+                    <div id="npc-name" class="npc-name"></div>
+                </div>
+                <div id="dialog-box" class="dialog-box">
+                    <p id="dialog-text"></p>
+                </div>
+                <div id="choices-container" class="choices-container"></div>
+                <div id="combo-container" class="combo-container" style="display:none;"></div>
+                <!-- Спейсер для отступа снизу -->
+                <div style="height: 20px; flex-shrink: 0;"></div>
             </div>
-            <div id="npc-container" class="npc-container">
-                <div id="npc-sprite" class="npc-sprite"></div>
-                <div id="npc-name" class="npc-name"></div>
-            </div>
-            <div id="dialog-box" class="dialog-box">
-                <p id="dialog-text"></p>
-            </div>
-            <div id="choices-container" class="choices-container"></div>
-            <div id="combo-container" class="combo-container" style="display:none;"></div>
         </div>
 
         <!-- Экран результата -->
         <div id="result-screen" class="screen">
-            <div class="result-content">
-                <div id="result-emoji" class="result-emoji">🏆</div>
-                <h2 id="result-title">ПОБЕДА!</h2>
-                <p id="result-text"></p>
-                <canvas id="meme-canvas" width="800" height="600" style="display:none;"></canvas>
-                <img id="meme-preview" class="meme-preview" alt="Мем">
-                <button id="restart-btn" class="btn-primary">Пройти ещё раз</button>
-                <button id="send-btn" class="btn-secondary">Отправить результат</button>
+            <div class="result-scroll" id="result-scroll">
+                <div class="result-content">
+                    <div id="result-emoji" class="result-emoji">🏆</div>
+                    <h2 id="result-title">ПОБЕДА!</h2>
+                    <p id="result-text"></p>
+                    <canvas id="meme-canvas" width="800" height="600" style="display:none;"></canvas>
+                    <img id="meme-preview" class="meme-preview" alt="Мем">
+                    <button id="restart-btn" class="btn-primary">Пройти ещё раз</button>
+                    <button id="send-btn" class="btn-secondary">Отправить результат</button>
+                </div>
             </div>
         </div>
 

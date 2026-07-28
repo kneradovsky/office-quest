@@ -178,10 +178,13 @@ function renderComboMode(loc) {
     state.comboReasonText = "";
     state.comboActionText = "";
 
-    // Причины
+    // ====== ПРИЧИНЫ ======
     const reasonSection = document.createElement('div');
     reasonSection.className = 'combo-section';
-    reasonSection.innerHTML = '<h3>1. Выбери причину опоздания:</h3>';
+    
+    const reasonTitle = document.createElement('h3');
+    reasonTitle.textContent = '1. Выбери причину опоздания:';
+    reasonSection.appendChild(reasonTitle);
     
     const reasonButtons = document.createElement('div');
     reasonButtons.className = 'combo-buttons';
@@ -192,7 +195,11 @@ function renderComboMode(loc) {
         btn.textContent = r.text;
         btn.dataset.reason = r.id;
         btn.dataset.text = r.text;
-        btn.addEventListener('click', function() {
+        
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
             // Снимаем выделение со всех причин
             reasonButtons.querySelectorAll('.reason-btn').forEach(b => b.classList.remove('selected'));
             // Выделяем эту
@@ -200,19 +207,26 @@ function renderComboMode(loc) {
             state.chosenReason = this.dataset.reason;
             state.comboReasonText = this.dataset.text;
             checkComboReady();
-            // Прокручиваем к действиям
-            actionSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            
+            // Скроллим к действиям
+            setTimeout(() => {
+                actionTitle.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 100);
         });
+        
         reasonButtons.appendChild(btn);
     });
     
     reasonSection.appendChild(reasonButtons);
     elements.comboContainer.appendChild(reasonSection);
 
-    // Действия
+    // ====== ДЕЙСТВИЯ ======
     const actionSection = document.createElement('div');
     actionSection.className = 'combo-section';
-    actionSection.innerHTML = '<h3>2. Выбери, что ты делал:</h3>';
+    
+    const actionTitle = document.createElement('h3');
+    actionTitle.textContent = '2. Выбери, что ты делал:';
+    actionSection.appendChild(actionTitle);
     
     const actionButtons = document.createElement('div');
     actionButtons.className = 'combo-buttons';
@@ -223,7 +237,11 @@ function renderComboMode(loc) {
         btn.textContent = a.text;
         btn.dataset.action = a.id;
         btn.dataset.text = a.text;
-        btn.addEventListener('click', function() {
+        
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
             // Снимаем выделение со всех действий
             actionButtons.querySelectorAll('.action-btn').forEach(b => b.classList.remove('selected'));
             // Выделяем это
@@ -232,23 +250,35 @@ function renderComboMode(loc) {
             state.comboActionText = this.dataset.text;
             checkComboReady();
         });
+        
         actionButtons.appendChild(btn);
     });
     
     actionSection.appendChild(actionButtons);
     elements.comboContainer.appendChild(actionSection);
 
-    // Кнопка отправки
+    // ====== КНОПКА ОТПРАВКИ ======
     const submitBtn = document.createElement('button');
     submitBtn.className = 'submit-combo-btn';
     submitBtn.id = 'submit-combo';
     submitBtn.textContent = '🚀 Отправить оправдание';
     submitBtn.disabled = true;
-    submitBtn.addEventListener('click', submitCombo);
+    
+    submitBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (!submitBtn.disabled) {
+            submitCombo();
+        }
+    });
+    
     elements.comboContainer.appendChild(submitBtn);
     
-    // Прокручиваем экран вверх, чтобы было видно начало
-    document.getElementById('game-screen').scrollTop = 0;
+    // Прокручиваем скролл-область вверх
+    const scrollArea = document.getElementById('game-scroll');
+    if (scrollArea) {
+        scrollArea.scrollTop = 0;
+    }
 }
 
 function checkComboReady() {
