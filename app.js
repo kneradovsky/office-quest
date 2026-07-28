@@ -265,11 +265,6 @@ function checkComboReady() {
     }
 }
 
-function checkComboReady() {
-    const btn = document.getElementById('submit-combo');
-    if (btn) btn.disabled = !(state.chosenReason && state.chosenAction);
-}
-
 function submitCombo() {
     if (!state.chosenReason || !state.chosenAction) return;
 
