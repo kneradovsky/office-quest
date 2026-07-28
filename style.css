@@ -1,0 +1,384 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--tg-theme-bg-color, #1a1a2e);
+    color: var(--tg-theme-text-color, #eee);
+    overflow: hidden;
+    height: 100vh;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+#app {
+    height: 100vh;
+    position: relative;
+}
+
+.screen {
+    display: none;
+    height: 100vh;
+    padding: 20px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.screen.active {
+    display: flex;
+}
+
+/* Стартовый экран */
+.start-content {
+    text-align: center;
+}
+
+.game-icon {
+    font-size: 80px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+    color: var(--tg-theme-button-color, #ff6b35);
+}
+
+.subtitle {
+    font-size: 18px;
+    color: var(--tg-theme-hint-color, #888);
+    margin-bottom: 10px;
+}
+
+.description {
+    font-size: 16px;
+    margin-bottom: 40px;
+    line-height: 1.5;
+}
+
+.btn-primary {
+    background: var(--tg-theme-button-color, #ff6b35);
+    color: var(--tg-theme-button-text-color, #fff);
+    border: none;
+    padding: 16px 40px;
+    font-size: 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    width: 100%;
+    max-width: 300px;
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--tg-theme-button-color, #ff6b35);
+    border: 2px solid var(--tg-theme-button-color, #ff6b35);
+    padding: 12px 30px;
+    font-size: 16px;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-top: 10px;
+    width: 100%;
+    max-width: 300px;
+}
+
+/* Игровой экран */
+#game-screen {
+    justify-content: flex-start;
+    padding-top: 10px;
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    padding: 10px 0;
+    font-size: 14px;
+    color: var(--tg-theme-hint-color, #888);
+}
+
+#location-name {
+    font-weight: bold;
+    color: var(--tg-theme-button-color, #ff6b35);
+}
+
+.npc-container {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.npc-sprite {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto;
+    background: var(--tg-theme-secondary-bg-color, #16213e);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 60px;
+}
+
+.npc-name {
+    margin-top: 8px;
+    font-weight: bold;
+}
+
+.dialog-box {
+    background: var(--tg-theme-secondary-bg-color, #16213e);
+    border-radius: 12px;
+    padding: 16px;
+    margin: 10px 0 20px;
+    width: 100%;
+    border-left: 4px solid var(--tg-theme-button-color, #ff6b35);
+}
+
+#dialog-text {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.choices-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.choice-btn {
+    background: var(--tg-theme-secondary-bg-color, #16213e);
+    color: var(--tg-theme-text-color, #eee);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 14px;
+    font-size: 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s;
+}
+
+.choice-btn:active {
+    background: var(--tg-theme-button-color, #ff6b35);
+    color: #fff;
+}
+
+/* Комбо-режим */
+.combo-container {
+    width: 100%;
+}
+
+.combo-section {
+    margin-bottom: 20px;
+}
+
+.combo-section h3 {
+    font-size: 14px;
+    color: var(--tg-theme-hint-color, #888);
+    margin-bottom: 8px;
+}
+
+.combo-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.combo-btn {
+    background: var(--tg-theme-secondary-bg-color, #16213e);
+    color: var(--tg-theme-text-color, #eee);
+    border: 2px solid transparent;
+    padding: 10px 14px;
+    font-size: 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    flex: 1 1 auto;
+    min-width: 45%;
+    text-align: left;
+}
+
+.combo-btn.selected {
+    border-color: var(--tg-theme-button-color, #ff6b35);
+    background: rgba(255, 107, 53, 0.2);
+}
+
+.submit-combo-btn {
+    background: var(--tg-theme-button-color, #ff6b35);
+    color: #fff;
+    border: none;
+    padding: 14px;
+    font-size: 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    width: 100%;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.submit-combo-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* Экран результата */
+.result-content {
+    text-align: center;
+}
+
+.result-emoji {
+    font-size: 80px;
+    margin-bottom: 10px;
+}
+
+#result-title {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+#result-text {
+    font-size: 16px;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.meme-preview {
+    width: 100%;
+    max-width: 350px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    border: 2px solid rgba(255,255,255,0.2);
+}
+
+/* Мини-игра */
+.minigame-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.9);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.minigame-header {
+    font-size: 24px;
+    font-weight: bold;
+    color: #ff4444;
+    margin-bottom: 10px;
+    animation: pulse 0.5s infinite alternate;
+}
+
+@keyframes pulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.1); }
+}
+
+.minigame-timer {
+    font-size: 48px;
+    font-weight: bold;
+    color: #fff;
+    margin-bottom: 30px;
+}
+
+.minigame-area {
+    width: 90%;
+    max-width: 400px;
+    height: 300px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 12px;
+    position: relative;
+    touch-action: none;
+}
+
+.swipe-item {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    background: #ff6b35;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    cursor: grab;
+    left: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+}
+
+.swipe-target {
+    position: absolute;
+    right: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 100px;
+    height: 100px;
+    border: 3px dashed rgba(255,255,255,0.5);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+}
+
+.drag-character {
+    position: absolute;
+    font-size: 50px;
+    left: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: grab;
+    z-index: 10;
+}
+
+.drag-exit {
+    position: absolute;
+    right: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 24px;
+    color: #2ecc71;
+}
+
+.danger-zones {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.danger-zone {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    background: rgba(255,0,0,0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    animation: float 2s infinite alternate;
+}
+
+@keyframes float {
+    from { transform: translateY(0); }
+    to { transform: translateY(-10px); }
+}
+
+/* Адаптив */
+@media (max-height: 600px) {
+    h1 { font-size: 24px; }
+    .game-icon { font-size: 50px; }
+    .npc-sprite { width: 80px; height: 80px; font-size: 40px; }
+    .dialog-box { padding: 12px; }
+    #dialog-text { font-size: 14px; }
+    .choice-btn { padding: 10px; font-size: 14px; }
+}
