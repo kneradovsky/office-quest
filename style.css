@@ -89,7 +89,12 @@ h1 {
 /* Игровой экран */
 #game-screen {
     justify-content: flex-start;
-    padding-top: 10px;
+    padding: 10px 15px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
 .game-header {
@@ -99,6 +104,7 @@ h1 {
     padding: 10px 0;
     font-size: 14px;
     color: var(--tg-theme-hint-color, #888);
+    flex-shrink: 0;
 }
 
 #location-name {
@@ -108,37 +114,40 @@ h1 {
 
 .npc-container {
     text-align: center;
-    margin: 20px 0;
+    margin: 10px 0;
+    flex-shrink: 0;
 }
 
 .npc-sprite {
-    width: 120px;
-    height: 120px;
+    width: 100px;
+    height: 100px;
     margin: 0 auto;
     background: var(--tg-theme-secondary-bg-color, #16213e);
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 60px;
+    font-size: 50px;
 }
 
 .npc-name {
-    margin-top: 8px;
+    margin-top: 6px;
     font-weight: bold;
+    font-size: 14px;
 }
 
 .dialog-box {
     background: var(--tg-theme-secondary-bg-color, #16213e);
     border-radius: 12px;
-    padding: 16px;
-    margin: 10px 0 20px;
+    padding: 14px;
+    margin: 8px 0;
     width: 100%;
     border-left: 4px solid var(--tg-theme-button-color, #ff6b35);
+    flex-shrink: 0;
 }
 
 #dialog-text {
-    font-size: 16px;
+    font-size: 15px;
     line-height: 1.5;
 }
 
@@ -146,7 +155,9 @@ h1 {
     width: 100%;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
+    flex-shrink: 0;
+    padding-bottom: 10px;
 }
 
 .choice-btn {
@@ -169,16 +180,23 @@ h1 {
 /* Комбо-режим */
 .combo-container {
     width: 100%;
+    flex-shrink: 0;
+    padding-bottom: 20px;
 }
 
 .combo-section {
-    margin-bottom: 20px;
+    margin-bottom: 15px;
 }
 
 .combo-section h3 {
     font-size: 14px;
     color: var(--tg-theme-hint-color, #888);
     margin-bottom: 8px;
+    position: sticky;
+    top: 0;
+    background: var(--tg-theme-bg-color, #1a1a2e);
+    padding: 5px 0;
+    z-index: 5;
 }
 
 .combo-buttons {
@@ -191,13 +209,15 @@ h1 {
     background: var(--tg-theme-secondary-bg-color, #16213e);
     color: var(--tg-theme-text-color, #eee);
     border: 2px solid transparent;
-    padding: 10px 14px;
+    padding: 12px 14px;
     font-size: 14px;
     border-radius: 8px;
     cursor: pointer;
     flex: 1 1 auto;
     min-width: 45%;
     text-align: left;
+    transition: all 0.15s;
+    -webkit-tap-highlight-color: transparent;
 }
 
 .combo-btn.selected {
@@ -205,22 +225,56 @@ h1 {
     background: rgba(255, 107, 53, 0.2);
 }
 
+.combo-btn:active {
+    transform: scale(0.97);
+}
+
 .submit-combo-btn {
     background: var(--tg-theme-button-color, #ff6b35);
-    color: #fff;
+    color: var(--tg-theme-button-text-color, #fff);
     border: none;
-    padding: 14px;
+    padding: 16px;
     font-size: 16px;
     border-radius: 10px;
     cursor: pointer;
     width: 100%;
     font-weight: bold;
     margin-top: 15px;
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
 }
 
 .submit-combo-btn:disabled {
     opacity: 0.4;
     cursor: not-allowed;
+}
+
+/* Скролл внутри комбо, если не влезает */
+@media (max-height: 700px) {
+    .npc-sprite {
+        width: 70px;
+        height: 70px;
+        font-size: 35px;
+    }
+    
+    .dialog-box {
+        padding: 10px;
+        margin: 5px 0;
+    }
+    
+    #dialog-text {
+        font-size: 14px;
+    }
+    
+    .combo-btn {
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+    
+    .combo-section h3 {
+        font-size: 13px;
+    }
 }
 
 /* Экран результата */

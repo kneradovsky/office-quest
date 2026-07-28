@@ -169,47 +169,100 @@ function renderChoices(loc) {
 }
 
 function renderComboMode(loc) {
+    elements.choicesContainer.style.display = 'none';
     elements.comboContainer.style.display = 'block';
+    elements.comboContainer.innerHTML = '';
+    
     state.chosenReason = null;
     state.chosenAction = null;
+    state.comboReasonText = "";
+    state.comboActionText = "";
 
-    let html = '<div class="combo-section"><h3>Выбери причину:</h3><div class="combo-buttons">';
+    // Причины
+    const reasonSection = document.createElement('div');
+    reasonSection.className = 'combo-section';
+    reasonSection.innerHTML = '<h3>1. Выбери причину опоздания:</h3>';
+    
+    const reasonButtons = document.createElement('div');
+    reasonButtons.className = 'combo-buttons';
+    
     loc.reasons.forEach(r => {
-        html += `<button class="combo-btn reason-btn" data-reason="${r.id}" data-text="${r.text}">${r.text}</button>`;
-    });
-    html += '</div></div>';
-
-    html += '<div class="combo-section"><h3>Выбери действие:</h3><div class="combo-buttons">';
-    loc.actions.forEach(a => {
-        html += `<button class="combo-btn action-btn" data-action="${a.id}" data-text="${a.text}">${a.text}</button>`;
-    });
-    html += '</div></div>';
-
-    html += `<button class="submit-combo-btn" id="submit-combo" disabled>Отправить оправдание</button>`;
-    elements.comboContainer.innerHTML = html;
-
-    // Обработчики для комбо-кнопок
-    elements.comboContainer.querySelectorAll('.reason-btn').forEach(btn => {
+        const btn = document.createElement('button');
+        btn.className = 'combo-btn reason-btn';
+        btn.textContent = r.text;
+        btn.dataset.reason = r.id;
+        btn.dataset.text = r.text;
         btn.addEventListener('click', function() {
-            elements.comboContainer.querySelectorAll('.reason-btn').forEach(b => b.classList.remove('selected'));
+            // Снимаем выделение со всех причин
+            reasonButtons.querySelectorAll('.reason-btn').forEach(b => b.classList.remove('selected'));
+            // Выделяем эту
             this.classList.add('selected');
             state.chosenReason = this.dataset.reason;
             state.comboReasonText = this.dataset.text;
             checkComboReady();
+            // Прокручиваем к действиям
+            actionSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
+        reasonButtons.appendChild(btn);
     });
+    
+    reasonSection.appendChild(reasonButtons);
+    elements.comboContainer.appendChild(reasonSection);
 
-    elements.comboContainer.querySelectorAll('.action-btn').forEach(btn => {
+    // Действия
+    const actionSection = document.createElement('div');
+    actionSection.className = 'combo-section';
+    actionSection.innerHTML = '<h3>2. Выбери, что ты делал:</h3>';
+    
+    const actionButtons = document.createElement('div');
+    actionButtons.className = 'combo-buttons';
+    
+    loc.actions.forEach(a => {
+        const btn = document.createElement('button');
+        btn.className = 'combo-btn action-btn';
+        btn.textContent = a.text;
+        btn.dataset.action = a.id;
+        btn.dataset.text = a.text;
         btn.addEventListener('click', function() {
-            elements.comboContainer.querySelectorAll('.action-btn').forEach(b => b.classList.remove('selected'));
+            // Снимаем выделение со всех действий
+            actionButtons.querySelectorAll('.action-btn').forEach(b => b.classList.remove('selected'));
+            // Выделяем это
             this.classList.add('selected');
             state.chosenAction = this.dataset.action;
             state.comboActionText = this.dataset.text;
             checkComboReady();
         });
+        actionButtons.appendChild(btn);
     });
+    
+    actionSection.appendChild(actionButtons);
+    elements.comboContainer.appendChild(actionSection);
 
-    document.getElementById('submit-combo').addEventListener('click', submitCombo);
+    // Кнопка отправки
+    const submitBtn = document.createElement('button');
+    submitBtn.className = 'submit-combo-btn';
+    submitBtn.id = 'submit-combo';
+    submitBtn.textContent = '🚀 Отправить оправдание';
+    submitBtn.disabled = true;
+    submitBtn.addEventListener('click', submitCombo);
+    elements.comboContainer.appendChild(submitBtn);
+    
+    // Прокручиваем экран вверх, чтобы было видно начало
+    document.getElementById('game-screen').scrollTop = 0;
+}
+
+function checkComboReady() {
+    const btn = document.getElementById('submit-combo');
+    if (btn) {
+        btn.disabled = !(state.chosenReason && state.chosenAction);
+        if (!btn.disabled) {
+            btn.textContent = '🚀 Отправить оправдание';
+            btn.style.opacity = '1';
+            // Подсвечиваем кнопку
+            btn.style.animation = 'pulse 0.5s ease-in-out';
+            setTimeout(() => { btn.style.animation = ''; }, 500);
+        }
+    }
 }
 
 function checkComboReady() {
